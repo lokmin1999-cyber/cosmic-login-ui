@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cosmic Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="card">
+  <section class="space" aria-label="Space scene">
+    <i class="star" style="--x:20%;--y:9%"></i><i class="star" style="--x:71%;--y:12%"></i>
+    <i class="star" style="--x:9%;--y:43%"></i><i class="star" style="--x:85%;--y:56%"></i>
+    <i class="star" style="--x:78%;--y:74%"></i>
+    <i class="meteor" style="--x:11%;--y:21%;--w:7%;--d:0s"></i><i class="meteor" style="--x:46%;--y:10%;--w:7%;--d:1.4s"></i>
+    <i class="meteor" style="--x:77%;--y:20%;--w:4%;--d:2.6s"></i><i class="meteor" style="--x:83%;--y:30%;--w:11%;--d:.7s"></i>
+
+    <button class="planet" type="button" aria-label="Spin the planet">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <defs>
+          <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ff7f86"/><stop offset=".45" stop-color="#b8456c"/><stop offset=".8" stop-color="#650358"/>
+          </linearGradient>
+          <linearGradient id="lava" x1="0" x2="1">
+            <stop offset="0" stop-color="#ffc400"/><stop offset="1" stop-color="#ff7a2f"/>
+          </linearGradient>
+          <clipPath id="globe"><circle cx="200" cy="200" r="175"/></clipPath>
+        </defs>
+        <circle cx="200" cy="200" r="175" fill="url(#body)"/>
+        <g clip-path="url(#globe)">
+          <g fill="#6b3a86" opacity=".45">
+            <ellipse cx="125" cy="130" rx="55" ry="38"/><ellipse cx="285" cy="115" rx="42" ry="55"/>
+            <ellipse cx="300" cy="280" rx="48" ry="62" transform="rotate(30 300 280)"/><ellipse cx="135" cy="300" rx="50" ry="30"/>
+          </g>
+          <g fill="none" stroke-linecap="round">
+            <g stroke="#7a4a92" stroke-width="20" opacity=".75" transform="translate(0 13)">
+              <path d="M30 105C110 175 230 140 300 45"/><path d="M10 195C120 290 270 200 370 105"/><path d="M20 270C110 215 190 370 280 270S370 250 390 215"/>
+            </g>
+            <g stroke="url(#lava)" stroke-width="13" class="flow">
+              <path d="M30 105C110 175 230 140 300 45"/><path d="M10 195C120 290 270 200 370 105"/><path d="M20 270C110 215 190 370 280 270S370 250 390 215"/>
+              <path d="M115 375C170 320 240 390 330 325" stroke-width="10"/>
+            </g>
+          </g>
+          <g fill="#ffa58c">
+            <circle cx="165" cy="200" r="13"/><circle cx="195" cy="260" r="10"/><circle cx="315" cy="185" r="7"/><circle cx="115" cy="245" r="6"/><circle cx="240" cy="130" r="4"/>
+          </g>
+          <g fill="#ffe21f"><circle cx="220" cy="55" r="5"/><circle cx="236" cy="58" r="3"/><circle cx="232" cy="330" r="4"/><circle cx="135" cy="180" r="3"/></g>
+        </g>
+      </svg>
+    </button>
+  </section>
+
+  <section class="panel">
+    <form id="form" novalidate>
+      <div class="extra" aria-hidden="true"><div><label class="field">
+        <input id="email" type="email" placeholder=" " autocomplete="email" tabindex="-1"><span>Email</span>
+      </label></div></div>
+      <label class="field">
+        <input id="user" type="text" placeholder=" " autocomplete="username"><span>Username</span>
+      </label>
+      <label class="field">
+        <input id="pass" type="password" placeholder=" " autocomplete="current-password"><span>Password</span>
+        <button class="peek" type="button" aria-pressed="false">Show</button>
+      </label>
+      <p class="msg" id="msg" role="status"></p>
+      <div class="actions">
+        <button class="btn active" type="button" data-mode="in">Sign In</button>
+        <button class="btn" type="button" data-mode="up">Sign Up</button>
+      </div>
+      <button class="forgot" type="button">Forgot Password?</button>
+    </form>
+  </section>
+</main>
+<script src="js/script.js"></script>
+</body>
+</html>
